@@ -75,7 +75,107 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 ## <a name="apiendpoints"></a>API Endpoints
 
 
+[getRelations](#getRelations)
+[getWordNetwork](#getWordNetwork)
+[getEmotions](#getEmotions)
+[getTimeline](#getTimeline)
+[getEmotionsTimeline](#getEmotionsTimeline)
+[getWordCloud](#getWordCloud)
+[getEnergyComfortDistribution](#getEnergyComfortDistribution)
+[getGeoPoints](#getGeoPoints)
+[getGeoEmotionPoints](#getGeoEmotionPoints)
+[getHashtagNetwork](#getHashtagNetwork)
+[getHashtagCloud](#getHashtagCloud)
+[getSentiment](#getSentiment)
+[getContentMatch](#getContentMatch)
+
+
 ### <a name="getRelations"></a>getRelations
 
 Format:
+
     api/getRelations?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getWordNetwork"></a>getWordNetwork
+
+Format:
+
+    api/getWordNetwork?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getEmotions"></a>getEmotions
+
+Format:
+
+    api/getEmotions?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getTimeline"></a>getTimeline
+
+Format:
+
+    api/getTimeline?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getEmotionsTimeline"></a>getEmotionsTimeline
+
+Format:
+
+    api/getEmotionsTimeline?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getWordCloud"></a>getWordCloud
+
+Format:
+
+    api/getWordCloud?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getEnergyComfortDistribution"></a>getEnergyComfortDistribution
+
+Format:
+
+    api/getEnergyComfortDistribution?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getGeoPoints"></a>getGeoPoints
+
+Format:
+
+    api/getGeoPoints?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getGeoEmotionPoints"></a>getGeoEmotionPoints
+
+Format:
+
+    api/getGeoEmotionPoints?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getHashtagNetwork"></a>getHashtagNetwork
+
+Format:
+
+    api/getHashtagNetwork?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getHashtagCloud"></a>getHashtagCloud
+
+Format:
+
+    api/getHashtagCloud?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getSentiment"></a>getSentiment
+
+Format:
+
+    api/getSentiment?researches=[comma separated value researches list]&limit=[number of relations]
+
+
+### <a name="getContentMatch"></a>getContentMatch
+
+Format:
+
+    api/getContentMatch?researches=[comma separated value researches list]&limit=[number of relations]
