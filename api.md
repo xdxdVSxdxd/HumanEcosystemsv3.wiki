@@ -75,19 +75,19 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 ## <a name="apiendpoints"></a>API Endpoints
 
 
-[getRelations](#getRelations)
-[getWordNetwork](#getWordNetwork)
-[getEmotions](#getEmotions)
-[getTimeline](#getTimeline)
-[getEmotionsTimeline](#getEmotionsTimeline)
-[getWordCloud](#getWordCloud)
-[getEnergyComfortDistribution](#getEnergyComfortDistribution)
-[getGeoPoints](#getGeoPoints)
-[getGeoEmotionPoints](#getGeoEmotionPoints)
-[getHashtagNetwork](#getHashtagNetwork)
-[getHashtagCloud](#getHashtagCloud)
-[getSentiment](#getSentiment)
-[getContentMatch](#getContentMatch)
+- [getRelations](#getRelations)
+- [getWordNetwork](#getWordNetwork)
+- [getEmotions](#getEmotions)
+- [getTimeline](#getTimeline)
+- [getEmotionsTimeline](#getEmotionsTimeline)
+- [getWordCloud](#getWordCloud)
+- [getEnergyComfortDistribution](#getEnergyComfortDistribution)
+- [getGeoPoints](#getGeoPoints)
+- [getGeoEmotionPoints](#getGeoEmotionPoints)
+- [getHashtagNetwork](#getHashtagNetwork)
+- [getHashtagCloud](#getHashtagCloud)
+- [getSentiment](#getSentiment)
+- [getContentMatch](#getContentMatch)
 
 
 ### <a name="getRelations"></a>getRelations
