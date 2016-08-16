@@ -48,3 +48,11 @@ And, in many cases, no language can be determined. In this case Human Ecosystems
 
 ## Geographic Coordinates
 
+**Latutude** and **Longitude**, provided in the fields __(lat,lng)__. This is how Human Ecosystem handles geographic coordinates.
+
+In some cases, geographic context cannot be determined. In these cases the value **-999** is provided for both latitude and longitude. If you see this value you know it's not valid.
+
+## Emotions
+
+Human Ecosystems performs various forms of natural language analysis to classify emotions according to the [**Circumplex Model of Affect**](https://www2.bc.edu/~russeljm/publications/Russell1980.pdf) scheme.
+
