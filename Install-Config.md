@@ -1,1 +1,1 @@
-in config/app.php configure database
+in config/app.php configure database under 'Datasources'
