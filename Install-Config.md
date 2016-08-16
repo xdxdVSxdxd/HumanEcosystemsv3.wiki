@@ -15,7 +15,7 @@ To install:
 6. you're set: browse to your webserver to the HEv3 folder (depending how you configured the server and where you placed the folder) and you should be going
 7. smile :)
 
-# Setting up your first user
+## Setting up your first user
 
 When you navigate to Human Ecosystems, you will see that there is an authentication system in place (username and password). For this, right after the installation you'll be stuck in the Login screen.
 
