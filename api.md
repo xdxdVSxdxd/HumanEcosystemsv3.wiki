@@ -96,6 +96,12 @@ Format:
 
     api/getRelations?researches=[comma separated value researches list]&limit=[number of relations]
 
+Get the relations defined among the subjects of the collected data. It's a nodes/links graph, provided in JSON format.
+
+Each node has [id,nick,pu] elements, mapping respectively the subject id, the nickname and the profile url.
+Each link has [id,source,target,weight] elements, mapping respectively the id of the relation, the source and target nicknames and the weight of the relation.
+
+
 
 ### <a name="getWordNetwork"></a>getWordNetwork
 
@@ -103,12 +109,19 @@ Format:
 
     api/getWordNetwork?researches=[comma separated value researches list]&limit=[number of relations]
 
+Get the relations defined among the words of the selected researches. It's a nodes/links graph, provided in JSON format.
+
+Each node has [id,word,weight,comfort,energy] elements, mapping respectively the word id, the word and the weight in the context of the relation, and the comfort and energy of the word in this context.
+Each link has [id,source,target,sourceid,targetid,weight] elements, mapping respectively the id of the relation, the source and target words in text and id format and the weight of the relation.
+
 
 ### <a name="getEmotions"></a>getEmotions
 
 Format:
 
     api/getEmotions?researches=[comma separated value researches list]&limit=[number of relations]
+
+
 
 
 ### <a name="getTimeline"></a>getTimeline
