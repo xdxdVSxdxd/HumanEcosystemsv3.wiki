@@ -75,4 +75,7 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 ## <a name="apiendpoints"></a>API Endpoints
 
 
+### <a name="getRelations"></a>getRelations
 
+Format:
+    api/getRelations?researches=[comma separated value researches list]&limit=[number of relations]
