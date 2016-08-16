@@ -1,0 +1,1 @@
+in config/app.php configure database
