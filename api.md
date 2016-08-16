@@ -1,5 +1,8 @@
 # Human Ecosystem API
 
+
+[Limit](limit)
+
 When you install Human Ecosystems, you don't only install a data capture, analysis and visualisation environment, you also install a system which makes available an API which provides the data you captured in open formats which can be integrated in other applications, services, research, art projects and more.
 
 Human Ecosystems provides several API endpoints each with JSON output.
@@ -24,8 +27,9 @@ To call the previous API endpoint to get data coming from both researches, for e
 
 This feature allows to extract data from one or more researches at a time. If you think about it it's very convenient, as one may setup a series of different researches, each from a different perspective, for example, and combine them in different ways to see what results come up.
 
-Common parameters are also __limit__ and __language__.
+Common parameters are also __limit__ and __language__. Unless otherwise noted, all API endpoints accept __limit__ and __language__ parameters.
 
+(limit)
 #### Limit
 
 **Limit**, as the name implies, is used to limit the number of results returned. This is done because working with big datasets it can be convenient to establish boundaries about the volume of data which your application can handle. For example, in my API URL I could specify __limit=20__, to effectively limit the number of __elements__ handled by the routine to 20.
@@ -34,7 +38,8 @@ __20 of what?__ It depends. Depending on the API it can be content elements, rel
 
 If we __limit__, which elements will be returned? The most recent, so that you can track changes. If you don't __limit__ all available content will be returned (and prepare to receive a big JSON output, __or even to crash your machine: **it is always better to limit and to work on the database for large volume operations**__).
 
-#### Language
+(language)
+### Language
 
 Language determines, if it makes sense, the language of the content you want to work with. If it's english specify __en__, if it's italian specify __it__, french __fr__ and so on. You can find the full list of [ISO Code Languages HERE](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
 
@@ -46,13 +51,26 @@ In which language is it? We can't know without a context. And these and other ty
 
 And, in many cases, no language can be determined. In this case Human Ecosystems uses the __XXX__ value: it means __"no language can be determined"__. When you specify languages in your researches try to experiment both with and without language, to see what changes, and work on the conditions of your data capture process to ensure that you're capturing the right data.
 
-## Geographic Coordinates
+(coordinates)
+### Geographic Coordinates
 
 **Latutude** and **Longitude**, provided in the fields __(lat,lng)__. This is how Human Ecosystem handles geographic coordinates.
 
 In some cases, geographic context cannot be determined. In these cases the value **-999** is provided for both latitude and longitude. If you see this value you know it's not valid.
 
+(emotions)
 ## Emotions
 
-Human Ecosystems performs various forms of natural language analysis to classify emotions according to the [**Circumplex Model of Affect**](https://www2.bc.edu/~russeljm/publications/Russell1980.pdf) scheme.
+Human Ecosystems performs various forms of natural language analysis to classify emotions according to the [**Circumplex Model of Affect**](https://www2.bc.edu/~russeljm/publications/Russell1980.pdf) scheme. In this scheme, emotions can be classified according to a multidimensional value space with many dimensions/axes.
+
+The most important dimensions are **Pleasure/Comfort** and **Energy/Arousal**. Each emotion can be interpreted as a couple of (Pleasure,Energy) values, which can be interpreted as a point in a bidimensional reference system.
+
+With each content coming from Human Ecosystems you'll find such parameters, named **comfort** and **energy**. When you find them in your results, it means that that content was interpreted to represent that emotional state.
+
+Areas in the Comfort/Energy plane can be associated to different emotions such as love, hate, confusion, anxiety, stress etcetera. You can find many sources of information about that.
+
+
+## API Endpoints
+
+
 
