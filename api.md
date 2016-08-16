@@ -1,0 +1,50 @@
+# Human Ecosystem API
+
+When you install Human Ecosystems, you don't only install a data capture, analysis and visualisation environment, you also install a system which makes available an API which provides the data you captured in open formats which can be integrated in other applications, services, research, art projects and more.
+
+Human Ecosystems provides several API endpoints each with JSON output.
+
+To access the API you call a specific URL, which is composed through the root directory of your install plus the API endpoint name.
+
+For example, if I installed my Human Ecosystems on a webserver at IP address 192.19.1.12, at the directory 'HEv3', the API endpoint 'getRelations' would be invoked as:
+
+    http://192.19.1.12/HEv3/api/getrelations
+
+Each endpoint has a series of parameters, which are passed on the URL string.
+
+For example, one of such parameters is __researches__.
+
+Data collection processes in Human Ecosystems are organised in __researches__. Each research is a collection of __research elements__ each of which can focus on a series of keywords, hashtags, social networking users, Facebook pages etcetera.
+
+Each research is on the Human Ecosystem database with a certain ID (identificator). For example, I might have researches with ID 35 and 36.
+
+To call the previous API endpoint to get data coming from both researches, for example, I would do:
+
+    http://192.19.1.12/HEv3/api/getrelations?researches=35,36
+
+This feature allows to extract data from one or more researches at a time. If you think about it it's very convenient, as one may setup a series of different researches, each from a different perspective, for example, and combine them in different ways to see what results come up.
+
+Common parameters are also __limit__ and __language__.
+
+#### Limit
+
+**Limit**, as the name implies, is used to limit the number of results returned. This is done because working with big datasets it can be convenient to establish boundaries about the volume of data which your application can handle. For example, in my API URL I could specify __limit=20__, to effectively limit the number of __elements__ handled by the routine to 20.
+
+__20 of what?__ It depends. Depending on the API it can be content elements, relations, hashtags or some other thing. Just don't expect that if you say __limit=20__ you'll get 20 results back. The limit is the limit of the elements from which the data comes from: if the data you are trying to access are __messages__, then 20 of these messages will be analysed and if this analysis generates 216 hashtags you'll get 216 elements back in the output.
+
+If we __limit__, which elements will be returned? The most recent, so that you can track changes. If you don't __limit__ all available content will be returned (and prepare to receive a big JSON output, __or even to crash your machine: **it is always better to limit and to work on the database for large volume operations**__).
+
+#### Language
+
+Language determines, if it makes sense, the language of the content you want to work with. If it's english specify __en__, if it's italian specify __it__, french __fr__ and so on. You can find the full list of [ISO Code Languages HERE](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
+
+This does not mean that you will only get (or work on) content in that language: language is evaluated in a __best effort__ strategy.
+
+Consider this message: __":) LOL BRB"__
+
+In which language is it? We can't know without a context. And these and other types of considerations happen all the time. Human Ecosystems makes multiple types of assumptions to gain understandings about the language used in the messages, but it's not always right.
+
+And, in many cases, no language can be determined. In this case Human Ecosystems uses the __XXX__ value: it means __"no language can be determined"__. When you specify languages in your researches try to experiment both with and without language, to see what changes, and work on the conditions of your data capture process to ensure that you're capturing the right data.
+
+## Geographic Coordinates
+
