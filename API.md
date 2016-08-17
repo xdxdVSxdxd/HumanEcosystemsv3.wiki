@@ -1,15 +1,15 @@
 # Human Ecosystem API
 
-## Introduction
-
-1. this introduction
+1. [Introduction](#introduction)
     1. [Limit](#limit)
     2. [Language](#language)
     3. [Geographic Coordinates](#coordinates)
     4. [Emotions](#emotions)
 2. [API Endpoints](#apiendpoints)
 
-When you install Human Ecosystems, you don't only install a data capture, analysis and visualisation environment, you also install a system which makes available an API which provides the data you captured in open formats which can be integrated in other applications, services, research, art projects and more.
+## <a name="introduction"></a>Introduction
+
+When you install Human Ecosystems, you don't only install a data capture, analysis and visualisation environment, you also install a system which makes available an API which provides the data you captured in open formats which can be integrated in other applications, services, research, art projects, to publish open data and more.
 
 Human Ecosystems provides several API endpoints each with JSON output.
 
@@ -98,7 +98,7 @@ Format:
 
 Get the relations defined among the subjects of the collected data. It's a nodes/links graph, provided in JSON format.
 
-Each node has [id,nick,pu] elements, mapping respectively the subject id, the nickname and the profile url.
+Each node has [id,nick,pu] elements, mapping respectively the subject id, the nickname and the profile url (__pu__, as in profile url).
 Each link has [id,source,target,weight] elements, mapping respectively the id of the relation, the source and target nicknames and the weight of the relation.
 
 
@@ -119,17 +119,22 @@ Each link has [id,source,target,sourceid,targetid,weight] elements, mapping resp
 
 Format:
 
-    api/getEmotions?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getEmotions?researches=[comma separated value researches list]
 
+Get the number of emotional expressions found in the selected research, divided per single emotion.
 
+Returns an array of JSON objects each with [label,value]: the label of the emotion (anxiety, anger, confidence...) and the number of times it appeared in the research.
 
 
 ### <a name="getTimeline"></a>getTimeline
 
 Format:
 
-    api/getTimeline?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getTimeline?researches=[comma separated value researches list]
 
+Get the time series of how many contents have been expressed each day.The dates are provided in ascending order, but may not be consecutive: if a certain day no content was produced the relative date will not appear.
+
+Returns an array of JSON objects each with [date,close], the date (expressed in __dd-mm-yyyy__ format) and the number contents expressed on that day.
 
 ### <a name="getEmotionsTimeline"></a>getEmotionsTimeline
 
@@ -137,34 +142,64 @@ Format:
 
     api/getEmotionsTimeline?researches=[comma separated value researches list]&limit=[number of relations]
 
+Gets the time series of how many contents have been expressed each day, classified per emotion. The same considerations of __getTimeline__ apply.
+
+Returns an array of JSON objects of the type:
+
+    "emotion_name": [
+        {
+            "date": "dd-mm-yyyy",
+            "close": number
+        },
+        __... other objects...__
+    ]
+
+In which __emotion_name__ is the label for the emotion and the [date,close] object is the same as in __getTimeline__.
 
 ### <a name="getWordCloud"></a>getWordCloud
 
 Format:
 
-    api/getWordCloud?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getWordCloud?researches=[comma separated value researches list]&limit=[number of relations]&language=[ISO code of language]
+
+Get the word recurrencies for the selected researches. __Limit__ operates on the number of messages: saying __limit=20__ means "get word recurrencies for the latest 20 captured messages.
+
+Returns a JSON array of [name,value], in which __name__ is the word and __value__ is the number of times it appears in the research.
 
 
 ### <a name="getEnergyComfortDistribution"></a>getEnergyComfortDistribution
 
 Format:
 
-    api/getEnergyComfortDistribution?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getEnergyComfortDistribution?researches=[comma separated value researches list]&limit=[number of relations]&language=[ISO code of language]
 
+Get the Energy/Comfort distribution for the selected researches, according to the classification using the __Circumplex Model of Affect__. Great for scatter plots, for example.
+
+Returns an array of JSON objects of the type [comfort,energy,c] in which __comfort__ and __energy__ are th distinct values found in the researches and _c_ is the number of times they appear in them.
+
+For example you may use these values to create a [scatterplot](https://en.wikipedia.org/wiki/Scatter_plot) in which you use __(comfort,energy)__ as coordinates and _c_ to control the size the circles or to change their color. 
 
 ### <a name="getGeoPoints"></a>getGeoPoints
 
 Format:
 
-    api/getGeoPoints?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getGeoPoints?researches=[comma separated value researches list]&limit=[number of relations]&language=[ISO code of language]
 
+Get the geographical distribution of the content in the researches for which it has been possible to obtain the geographical context, under the form of weighted coordinate points.
+
+If provided, __limit__ and __language__ select, respectively, the number of latest georeferenced messages on which to operate and their language. Saying __"&limit=20&language=it"__ means "get the most recent georeferenced messages in italian".
+
+Returns an array of JSON objects of the form [lat,lng,c] where __(lat,lng)__ are the coordinates of a point in __[WGS84](https://en.wikipedia.org/wiki/World_Geodetic_System)__ coordinate system and __c__ is the number of contents produced in that place.
 
 ### <a name="getGeoEmotionPoints"></a>getGeoEmotionPoints
 
 Format:
 
-    api/getGeoEmotionPoints?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getGeoEmotionPoints?researches=[comma separated value researches list]&limit=[number of relations]&language=[ISO code of language]
 
+The same as in __getGeoPoints__, but for emotions. Returns the geographic distribution of the researches, classified per emotion.
+
+Returns an array of 
 
 ### <a name="getHashtagNetwork"></a>getHashtagNetwork
 
