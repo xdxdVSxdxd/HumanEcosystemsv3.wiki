@@ -44,6 +44,63 @@ You can just start using these platforms/frameworks in your javascript code, css
 
 ### the Test template file
 
-In the visualisations folder under __webroot__, you can find a folder named __**test**__ which can be used to start off a new visualisation project more easily.
+In the visualisations folder under __webroot__, you can find a folder named **[test](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/tree/master/webroot/visualizations/test)** which can be used to start off a new visualisation project more easily.
 
 Simply duplicate the folder, rename it, and start coding.
+
+Let's look at how it's made:
+
+1. the **[index.ctp](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/test/index.ctp)** file
+
+As you can see, this is standard HTML/PHP code.
+
+You might want to remember that it will be included into the default template for Human Ecosystems and, thus:
+
+- it has no <head> or <body> declarations (because they are configured in the wider template)
+- it uses Bootstrap, as all the rest of the page uses it (you can see it as the page uses the __row__, __col-__ and other CSS classes, to perform its layout).
+
+In the PHP sections, you can use all the standard [CakePhp 3 commands which can be used in views](http://book.cakephp.org/3.0/en/views.html) (and so HTML helpers, database, etcetera).
+
+You can see that the first section of the ctp file is dedicated to the breadcrumbs:
+
+    <div class="row">
+    	<div class="col-md-12">
+    		<ol class="breadcrumb">
+    		  <li><a href="../">Home</a></li>
+    		  <li><a href="visualize">Visualizations</a></li>
+    		  <li class="active">Test</li>
+    		</ol>
+    	</div>
+    </div>
+
+This is not only a good practice to be used in all your pages, but also helps you understand how your visualisation fits in to the wider Human Ecosystems context (where the other things are, where Home is, etcetera).
+
+Also of note is this other component of the page:
+
+    <div class="row">
+    	<div class="col-md-12">
+    		<div id="exporter" class="padded"><a href="javascript:exportdata();" class="btn btn-default"><span class="glyphicon glyphicon-save" aria-hidden="true"></span> EXPORT DATA</a></div>
+    	</div>
+    </div>
+
+__It is a standard practice in Human Ecosystems to give access to the data which is used to generate the visualisations.__ Its is not only a good practice, but it also promotes reuse of the data and data accessibility and availability.
+
+Whenever possible you should try to include the possibility to export data from all your visualisations.
+
+2. the **[index.js](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/test/index.js)** file
+
+This is the JavaScript file that is used in your visualisation.
+
+It can use jQuery, D3.js and Bootstrap features out of the box.
+
+
+
+
+3. the **[index.css](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/test/index.css)** file
+
+This is simple: they are the custom CSS rules used in the template file.
+
+
+
+
+
