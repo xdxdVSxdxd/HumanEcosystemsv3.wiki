@@ -107,7 +107,7 @@ Each link has [id,source,target,weight] elements, mapping respectively the id of
 
 Format:
 
-    api/getWordNetwork?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getWordNetwork?researches=[comma separated value researches list]&limit=[number of messages]
 
 Get the relations defined among the words of the selected researches. It's a nodes/links graph, provided in JSON format.
 
@@ -140,7 +140,7 @@ Returns an array of JSON objects each with [date,close], the date (expressed in 
 
 Format:
 
-    api/getEmotionsTimeline?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getEmotionsTimeline?researches=[comma separated value researches list]&limit=[number of messages]
 
 Gets the time series of how many contents have been expressed each day, classified per emotion. The same considerations of __getTimeline__ apply.
 
@@ -151,7 +151,7 @@ Returns an array of JSON objects of the type:
             "date": "dd-mm-yyyy",
             "close": number
         },
-        __... other objects...__
+        ... other objects...
     ]
 
 In which __emotion_name__ is the label for the emotion and the [date,close] object is the same as in __getTimeline__.
@@ -160,7 +160,7 @@ In which __emotion_name__ is the label for the emotion and the [date,close] obje
 
 Format:
 
-    api/getWordCloud?researches=[comma separated value researches list]&limit=[number of relations]&language=[ISO code of language]
+    api/getWordCloud?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO code of language]
 
 Get the word recurrencies for the selected researches. __Limit__ operates on the number of messages: saying __limit=20__ means "get word recurrencies for the latest 20 captured messages.
 
@@ -171,7 +171,7 @@ Returns a JSON array of [name,value], in which __name__ is the word and __value_
 
 Format:
 
-    api/getEnergyComfortDistribution?researches=[comma separated value researches list]&limit=[number of relations]&language=[ISO code of language]
+    api/getEnergyComfortDistribution?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO code of language]
 
 Get the Energy/Comfort distribution for the selected researches, according to the classification using the __Circumplex Model of Affect__. Great for scatter plots, for example.
 
@@ -183,7 +183,7 @@ For example you may use these values to create a [scatterplot](https://en.wikipe
 
 Format:
 
-    api/getGeoPoints?researches=[comma separated value researches list]&limit=[number of relations]&language=[ISO code of language]
+    api/getGeoPoints?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO code of language]
 
 Get the geographical distribution of the content in the researches for which it has been possible to obtain the geographical context, under the form of weighted coordinate points.
 
@@ -195,35 +195,85 @@ Returns an array of JSON objects of the form [lat,lng,c] where __(lat,lng)__ are
 
 Format:
 
-    api/getGeoEmotionPoints?researches=[comma separated value researches list]&limit=[number of relations]&language=[ISO code of language]
+    api/getGeoEmotionPoints?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO code of language]
 
 The same as in __getGeoPoints__, but for emotions. Returns the geographic distribution of the researches, classified per emotion.
 
-Returns an array of 
+Returns an array of JSON objects of the form:
+    "emotion_name": [
+        {
+            "c": number,
+            "lat": latitude,
+            "lng": longitude
+        },
+        ... other objects...
+    ]
 
 ### <a name="getHashtagNetwork"></a>getHashtagNetwork
 
 Format:
 
-    api/getHashtagNetwork?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getHashtagNetwork?researches=[comma separated value researches list]&limit=[number of messages]
 
+Gets the __hashtag__ network for the researches, showing which hashtags appear in it and how they are related with each other.
+
+As all the other network graph related endpoints, it returns a [node,links] network description in JSON format in which a top-level __node__ property of the returned results object describes the nodes of the network (the hashtags, in this case), and the __links__ property describes the relations among them.
+
+The returned JSON format is as follows:
+
+    {
+        "nodes": [
+            {
+                "id": number,
+                "label": "name of the node",
+                "weight": number
+            },
+            ...other nodes...
+        ],
+        "links": [
+            {
+                "source": "name of node A",
+                "target": "name of node B",
+                "weight": number
+            },
+        ]
+    }
 
 ### <a name="getHashtagCloud"></a>getHashtagCloud
 
 Format:
 
-    api/getHashtagCloud?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getHashtagCloud?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO Code of language]
+
+As per __getWordCloud__, but for hashtags. Returns the recurrencies of hashtags in the selected researches.
+
+Returns a JSON array of [name,value], in which __name__ is the hashtag and __value__ is the number of times it appears in the research.
 
 
 ### <a name="getSentiment"></a>getSentiment
 
 Format:
 
-    api/getSentiment?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getSentiment?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO Code of language]
+
+The different emotional expressions can be classified and aggregated in order to describe the __[Sentiment](https://en.wikipedia.org/wiki/Sentiment_analysis)__ of a certain message. Roughly, we can collect the more positive emotional expressions, the more negative ones, and those which are tendentially neutral, count them, and have a measure of how positive/negative/neutral the expressed mood is for a certain research.
+
+This endpoint returns a single JSON object with [positive,negative,neutral] properties, each containing how many messages of that type appear in the selected researches.
 
 
 ### <a name="getContentMatch"></a>getContentMatch
 
 Format:
 
-    api/getContentMatch?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getContentMatch?researches=[comma separated value researches list]&limit=[number of results]&language=[ISO Code of language]&q=[query]
+
+It allows searching for content __within__ your researches.
+
+The ___q__ parameter allows to specify a word pattern, such as in the [SQL Like operator](http://www.w3schools.com/sql/sql_like.asp). For example, you can specify __" ?utomob%"__ for the __q__ parameter, to search for something which starts with a space, then has a single character (the __?__) and then has the string "utomob" and then a series of one or more other characters. This, for example, will match " automobile", " automobiles", but not "smart-automobile" (because there is not a space before the "a").
+
+If no "?" and "%" signs are included in the __q__ parameter, the content is matched as the beginning of a word or sentence, meaning the conditions:
+
+    % query%
+    query%
+    % ?query%
+
