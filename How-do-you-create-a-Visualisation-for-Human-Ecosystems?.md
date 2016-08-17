@@ -53,7 +53,7 @@ Simply duplicate the folder, rename it, and start coding.
 
 Let's look at how it's made:
 
-1. the **[index.ctp](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/test/index.ctp)** file
+- the **[index.ctp](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/test/index.ctp)** file
 
 As you can see, this is standard HTML/PHP code.
 
@@ -90,7 +90,7 @@ __It is a standard practice in Human Ecosystems to give access to the data which
 
 Whenever possible you should try to include the possibility to export data from all your visualisations.
 
-2. the **[index.js](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/test/index.js)** file
+- the **[index.js](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/test/index.js)** file
 
 This is the JavaScript file that is used in your visualisation.
 
@@ -160,7 +160,7 @@ For example, in that function we could wish to call the API endpoint which gets 
 
 In the example we would only be printing out the data to the javascript console, but we could be using it to create a visualisation, such as described [HERE](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/word-cloud/index.js)
 
-3. the **[index.css](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/test/index.css)** file
+- the **[index.css](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/test/index.css)** file
 
 This is simple: they are the custom CSS rules used in the template file.
 
