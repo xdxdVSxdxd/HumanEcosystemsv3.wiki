@@ -191,9 +191,9 @@ There are a series of options:
     3. when you're ready, open a pull request (you can do it [HERE](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/pulls) )
     4. discuss and review your code (in the Pull Request section)
     5. deploy the changes (through an actual [pull](https://git-scm.com/docs/git-pull) )
-    6. [merge](https://git-scm.com/docs/git-merge)into the master branch
+    6. [merge](https://git-scm.com/docs/git-merge) into the master branch
 
-That's it! __(it seems complicated at first, but it's very convenient and it allows to effectively keep track of changes, updates, to do multiple experiments at the same time and to only get the best out of them into the final code)__.
+    7. That's it! __(it seems complicated at first, but it's very convenient and it allows to effectively keep track of changes, updates, to do multiple experiments at the same time and to only get the best out of them into the final code)__.
 
 3. if you're lazy :)  you can also zip up the code of your visualisation and email it to us: if we see that it works and that it is something which could be useful to the community we'll include it for sure, and we'll give you full credit (and might ask you to become a contributor)
 
