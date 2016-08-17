@@ -1,3 +1,6 @@
+1. [How to create a visualisation](#howtocreate)
+2. [How to contribute a visualisation](#howtocontribute)
+
 Here we will go over the process of creating visualisations for Human Ecosystems.
 
 You can create visualisations in two ways:
@@ -14,7 +17,7 @@ Method 1 is simple:
 2. Choose your favourite programming language which can perform HTTP calls and obtain and handle JSON data
 3. Visualize :)
 
-## How to create an information visualisation within Human Ecosystems
+## <a name="howtocreate"></a> How to create an information visualisation within Human Ecosystems
 
 In Human Ecosystems, visualisations are placed in the **[webroot/visualizations](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/tree/master/webroot/visualizations)** folder.
 
@@ -162,6 +165,35 @@ In the example we would only be printing out the data to the javascript console,
 This is simple: they are the custom CSS rules used in the template file.
 
 
+## <a name="howtocontribute"></a> How to contribute a visualisation to the community
 
+So you've just created a wonderful visualisation or example or new template for Human Ecosystems: **Great! Well Done!**
 
+Wouldn't you like to make it available to others using the tools? You can and are **strongly** invited to do so: Human Ecosystems is used in schools, universities, research labs, citizen networks activist networks, city administrations and more, to bring data – and the human relations it represents – into public space, to promote new forms of citizenship, accessible research capabilities, and collaborative/participatory behaviours in all the population.
+
+What you should do is to use **git** and **github** tools and facilities to contribute to the community.
+
+So:
+
+1. you cloned the Git repository for Human Ecosystems v3
+2. you changed a bunch of things, created a few updates, maybe even fixed a couple of bugs and created a few improvements
+
+Now what do you do?
+
+There are a series of options:
+
+1. if you are very passionate about the project, you can **ask to become a collaborator**: simply **write us at [our email address](mailto:xdxd.vs.xdxd@gmail.com)**
+
+2. you can **use the [GitHub flow](https://guides.github.com/introduction/flow/)**, which would mean
+
+    1. [create a branch](https://git-scm.com/docs/git-branch)
+    2. change/add stuff and [create commits](https://git-scm.com/docs/git-commit)
+    3. when you're ready, open a pull request (you can do it [HERE](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/pulls) )
+    4. discuss and review your code (in the Pull Request section)
+    5. deploy the changes (through an actual [pull](https://git-scm.com/docs/git-pull) )
+    6. [merge](https://git-scm.com/docs/git-merge)into the master branch
+
+That's it! __(it seems complicated at first, but it's very convenient and it allows to effectively keep track of changes, updates, to do multiple experiments at the same time and to only get the best out of them into the final code)__.
+
+3. if you're lazy :)  you can also zip up the code of your visualisation and email it to us: if we see that it works and that it is something which could be useful to the community we'll include it for sure, and we'll give you full credit (and might ask you to become a contributor)
 
