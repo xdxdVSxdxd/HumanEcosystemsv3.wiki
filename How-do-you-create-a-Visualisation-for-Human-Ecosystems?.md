@@ -93,8 +93,69 @@ This is the JavaScript file that is used in your visualisation.
 
 It can use jQuery, D3.js and Bootstrap features out of the box.
 
+In the test template, a couple of items are worth noticing:
 
+    function getUrlParameter(sParam)
+	{
+	    var sPageURL = window.location.search.substring(1);
+	    var sURLVariables = sPageURL.split('&');
+	    for (var i = 0; i < sURLVariables.length; i++) 
+	    {
+	        var sParameterName = sURLVariables[i].split('=');
+	        if (sParameterName[0] == sParam) 
+	        {
+	            return sParameterName[1];
+	        }
+	    }
+	}
 
+This is a simple javascript function which allows you to extract parameters from the URL GET query string: **very** useful to configure your visualisation.
+
+In the template, it is used here:
+
+    var researches;
+	var reserchesstring;
+
+	$( document ).ready(function() {
+	 
+	 	reserchesstring = getUrlParameter("researches");
+	        researches = reserchesstring.split(",");
+
+	   	// prepare your javascript environment here
+	   	// now that the document has loaded
+	   
+	   	// .. and then start to create your visualisation
+	    doSomething();
+
+	});
+
+Here, in standard jQuery __$( document ).ready(function()__ (to start code execution when the page has loaded), we do:
+
+    reserchesstring = getUrlParameter("researches");
+
+to get the list of resources off the URL, and
+
+    researches = reserchesstring.split(",");
+
+to arrange them into a neat little array.
+
+For example, in the ___doSomething()__ function, where the elaboration of the visualisation should begin, we could use these parameters to call our favourite API endpoints, and to use the data which is returned.
+
+For example, in that function we could wish to call the API endpoint which gets the word cloud for researches, line this:
+
+    function doSomething(){
+        $.getJSON("../api/getWordCloud", { "researches" : reserchesstring , "limit" : limit , "language": language})
+        .done(function(data){
+        	var limit = 20;
+        	var language = "it";
+                console.log(data);
+        })
+        .fail(function( jqxhr, textStatus, error ){
+            console.log(error);
+        });
+    }
+
+In the example we would only be printing out the data to the javascript console, but we could be using it to create a visualisation, such as described [HERE](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/word-cloud/index.js)
 
 3. the **[index.css](https://github.com/xdxdVSxdxd/HumanEcosystemsv3/blob/master/webroot/visualizations/test/index.css)** file
 
