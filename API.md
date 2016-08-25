@@ -88,6 +88,7 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 - [getHashtagCloud](#getHashtagCloud)
 - [getSentiment](#getSentiment)
 - [getContentMatch](#getContentMatch)
+- [getImages](#getImages)
 
 
 ### <a name="getRelations"></a>getRelations
@@ -278,3 +279,12 @@ If no "?" and "%" signs are included in the __q__ parameter, the content is matc
     % ?query%
 
 The endpoint returns the array of the matches under the form of JSON object with format [link,content,created_at,lat,lng,comfort,energy], in which __link__ is the link to the content, __content__ is its text, __created_at__ is the creation date in standard Unix format, __(lat,lng)__ are the geographic coordinates where they are available (and __(-999,-999)__ otherwise), and __(comfort,energy)__ are the emotional parameters of the content.
+
+
+### <a name="getImages"></a>getImages
+
+Format:
+
+    api/getImages?researches=[comma separated value researches list]&limit=[number of results]
+
+Gets the images related to your research.
