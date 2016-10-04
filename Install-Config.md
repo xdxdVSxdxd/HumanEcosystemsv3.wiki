@@ -15,6 +15,20 @@ To install:
 6. you're set: browse to your webserver to the HEv3 folder (depending how you configured the server and where you placed the folder) and you should be going
 7. smile :)
 
+
+## Important notes
+
+You may encounter some problems during the installation. These are usually due to the following issues being present in your system or setup:
+
+1. folder permissions and privileges
+    - make sure that the folders are attributed to the webserver user group; for example on Apache on a Linux system this is usually the "www-data" user group and, in this case, you could do a "chgrp -R www-data HEv3" on your installation folder
+    - make sure that the tmp folder is writable for the group, so that caching can be enabled and sessions can be correctly written to the disk; you can do this, for example, by issuing commands such as "chmod g+w tmp"
+    - ensure that mod_rewrite is enabled on apache; on Debian, for example, this can be done via root with the "a2enmod rewrite" command
+    - install Composer, the PHP dependency manager; on Debian you can do it by issuing the following command via the root user: "curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer"
+    - make sure that the Codebird library (for Twitter) and the Rayim library (for Instagram) are installed, by moving to your "HEv3" folder using your system user (not root) and issuing the commands "composer require jublonet/codebird-php" and "composer require raiym/instagram-php-scraper"
+
+These tricks should solve most of your problems in installing Human Ecosystems.
+
 ## Setting up your first user
 
 When you navigate to Human Ecosystems, you will see that there is an authentication system in place (username and password). For this, right after the installation you'll be stuck in the Login screen.
