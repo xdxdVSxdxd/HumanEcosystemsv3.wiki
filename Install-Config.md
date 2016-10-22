@@ -48,3 +48,23 @@ Do this:
 8. remove the line of code you just added in the UsersController file, inhibiting access once again
 9. now you're set, and you can login with the user you just created and add additional ones through the interface
 
+## Starting the harvesting engine automatically
+
+To have Human Ecosystems automatically collecting content from social networks, you have to make sure that the following web page gets called periodically:
+
+http://[YOUR DOMAIN/IP AND PATH UP TO WHERE THE FOLLOWING FOLDER IS]/HEv3/researches/process
+
+you can do this using __crontab__ if you're in a Unix/Linux system, or by using a web crontab tool, for example services like [EasyCron](https://www.easycron.com/)
+
+For example, if you're on Linux, do this:
+
+1. open a shell
+2. type the command "crontab -e"
+3. you will find yourself in edit mode for your machine/user crontab job list
+4. append a line like the following one to the file, and save
+
+    */7 * * * * /usr/bin/wget  -O /dev/null -q http://[YOUR DOMAIN/IP AND PATH UP TO WHERE THE FOLLOWING FOLDER IS]/HEv3/researches/process >/dev/null 2>&1
+
+This would update your Human Ecosystems installation each 7 minutes. If you want a more frequent update, use a number other than 7 at the beginning of the line.
+
+For more info about how to use crontab [look here](https://en.wikipedia.org/wiki/Cron)
