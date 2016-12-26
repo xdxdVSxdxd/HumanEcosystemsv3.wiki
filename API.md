@@ -214,11 +214,13 @@ Returns an array of JSON objects of the form:
 
 Format:
 
-    api/getHashtagNetwork?researches=[comma separated value researches list]&limit=[number of messages]
+    api/getHashtagNetwork?researches=[comma separated value researches list]&limit=[number of messages]&mostimportant=true
 
 Gets the __hashtag__ network for the researches, showing which hashtags appear in it and how they are related with each other.
 
 As all the other network graph related endpoints, it returns a [node,links] network description in JSON format in which a top-level __node__ property of the returned results object describes the nodes of the network (the hashtags, in this case), and the __links__ property describes the relations among them.
+
+The optional __mostimportant__ parameter tells the platform to include in the results only the most important ones. It is useful, for example, to limit the results in web visualisations. To avoid this behaviour don't include the parameter in the URL.
 
 The returned JSON format is as follows:
 
