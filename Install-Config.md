@@ -35,20 +35,22 @@ These tricks should solve most of your problems in installing Human Ecosystems.
 The .htaccess files in your __HEv3__ and __webroot__ folders should read:
 
 __in HEV3/__
-	<IfModule mod_rewrite.c>
-	    RewriteEngine on
-	RewriteBase /[path to HEv3]/HEv3/
-	    RewriteRule    ^$    webroot/    [L]
-	    RewriteRule    (.*) webroot/$1    [L]
-	</IfModule>
+
+    <IfModule mod_rewrite.c>
+        RewriteEngine on
+        RewriteBase /[path to HEv3]/HEv3/
+            RewriteRule    ^$    webroot/    [L]
+            RewriteRule    (.*) webroot/$1    [L]
+    </IfModule>
 
 __in HEv3/webroot/__
-	<IfModule mod_rewrite.c>
-	    RewriteEngine On
-	RewriteBase /[path to HEv3]/HEv3/
-	    RewriteCond %{REQUEST_FILENAME} !-f
-	    RewriteRule ^ index.php [L]
-	</IfModule>
+
+    <IfModule mod_rewrite.c>
+        RewriteEngine On
+        RewriteBase /[path to HEv3]/HEv3/
+            RewriteCond %{REQUEST_FILENAME} !-f
+            RewriteRule ^ index.php [L]
+    </IfModule>
 
 ## Setting up your first user
 
