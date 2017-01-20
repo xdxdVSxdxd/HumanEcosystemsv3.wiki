@@ -29,6 +29,27 @@ You may encounter some problems during the installation. These are usually due t
 
 These tricks should solve most of your problems in installing Human Ecosystems.
 
+
+## .htaccess files
+
+The .htaccess files in your __HEv3__ and __webroot__ folders should read:
+
+__in HEV3/__
+	<IfModule mod_rewrite.c>
+	    RewriteEngine on
+	RewriteBase /[path to HEv3]/HEv3/
+	    RewriteRule    ^$    webroot/    [L]
+	    RewriteRule    (.*) webroot/$1    [L]
+	</IfModule>
+
+__in HEv3/webroot/__
+	<IfModule mod_rewrite.c>
+	    RewriteEngine On
+	RewriteBase /[path to HEv3]/HEv3/
+	    RewriteCond %{REQUEST_FILENAME} !-f
+	    RewriteRule ^ index.php [L]
+	</IfModule>
+
 ## Setting up your first user
 
 When you navigate to Human Ecosystems, you will see that there is an authentication system in place (username and password). For this, right after the installation you'll be stuck in the Login screen.
