@@ -108,3 +108,5 @@ You must:
 - execute 'bin/cake facebook groups' to harvest data from facebook groups (it will take one research at the time and process it, so execute it multiple times if you have multiple researches)
 
 Remember: you must change to that directory, because the software needs correct relative paths to be in place, so if you create a shell script remember to have it change to that folder.
+
+__Important Note__: The software completely downloads all of the page/group. For this reason, it could be a lengthy process (even minutes or hours for a page like CNN, with millions of comments). On top of that, since it downloads it all, frequent updates are not needed, in general: you can limit to one update a week/month, or even perform it only once from the command line. The software will not go in conflict, as if you downloaded a content which is already on the database it will not duplicate it, but maybe update the data if there is something to be updated, for example updated shares or likes).
