@@ -89,6 +89,17 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 - [getSentiment](#getSentiment)
 - [getContentMatch](#getContentMatch)
 - [getImages](#getImages)
+- [getEmotionalBoundariesSeries](#getEmotionalBoundariesSeries)
+- [getMultipleMentionsSeries](#getMultipleMentionsSeries)
+- [getEmotionallyWeightedKeywordSeries](#getEmotionallyWeightedKeywordSeries)
+- [getMultipleKeywordsTimeline](#getMultipleKeywordsTimeline)
+- [getDesireTimeline](#getDesireTimeline)
+- [getStatistics](#getStatistics)
+- [getSentimentSeries](#getSentimentSeries)
+- [getEmotionsSeries](#getEmotionsSeries)
+- [getActivity](#getActivity)
+- [getTopUsers](#getTopUsers)
+- [getKeywordSeries](#getKeywordSeries)
 
 
 ### <a name="getRelations"></a>getRelations
@@ -288,3 +299,122 @@ Format:
     api/getImages?researches=[comma separated value researches list]&limit=[number of results]
 
 Gets the images related to your research.
+
+
+### <a name="getEmotionalBoundariesSeries"></a>getEmotionalBoundariesSeries
+
+Format:
+
+    api/getEmotionalBoundariesSeries?researches=[comma separated value researches list]&mode=[day|week|month|all]&language=[ISO language code]&emotion-condition=[condition on emotions]
+
+Gets a time series for the specified emotional condition.
+Emotional condition is specified using the Energy and Comfort values, for example:
+
+    energy>20 AND comfort<0
+
+would represent a condition to use only the content which satisfies those values for emotions.
+The mode parameter indicates whether you want to receive the time series for the last day, week, month or the complete one.
+
+
+### <a name="getMultipleMentionsSeries"></a> getMultipleMentionsSeries
+
+Format:
+
+    api/getMultipleMentionsSeries?researches=[comma separated value researches list]&mode=[day|week|month|all]&mentions=[comma separated list of mentions]&weightwith=[field to use to weight the mentions]&language=[ISO code for language]
+
+Gets a time series for the specified mentions (terms or accounts).
+Mentions specified using a comma separated list of the accounts (with a '@' before them) or for a term.
+The 'weightwith' parameter is optional and allows specifying a numeric field to be used to weight the mentions (for example you might want to use number of retweets to weight them, so that you can get a sense of how relevant it has been).
+The mode parameter indicates whether you want to receive the time series for the last day, week, month or the complete one.
+
+
+### <a name="getEmotionallyWeightedKeywordSeries"></a> getEmotionallyWeightedKeywordSeries
+
+Format:
+
+    api/getEmotionallyWeightedKeywordSeries?researches=[comma separated value researches list]&mode=[day|week|month|all]&keyword=[single keyword specification]&language=[ISO code for language]
+
+Gets a time series for the specified mention (of a single keyword), weighted (multiplied) for its comfort and energy (so that you get, for example, negative values for negative mentions).
+The mode parameter indicates whether you want to receive the time series for the last day, week, month or the complete one.
+
+
+### <a name="getMultipleKeywordsTimeline"></a> getMultipleKeywordsTimeline
+
+Format:
+
+    api/getMultipleKeywordsTimeline?researches=[comma separated value researches list]&mode=[day|week|month|all]&keywords=[comma separated list of keywords]
+
+Gets a time series for the specified mention of multiple keywords (specified in the keywords parameter). Multiple values are used in OR (so keyword1 OR keyword2 OR ... keywordN must be present).
+The mode parameter indicates whether you want to receive the time series for the last day, week, month or the complete one.
+
+
+### <a name="getDesireTimeline"></a> getDesireTimeline
+
+Format:
+
+    api/getDesireTimeline?researches=[comma separated value researches list]&mode=[day|week|month|all]
+
+Gets a time series for those contents emotionally expressing a sense of desire (a combination of energy/comfort values which express desire).
+The mode parameter indicates whether you want to receive the time series for the last day, week, month or the complete one.
+
+
+### <a name="getStatistics"></a> getStatistics
+
+Format:
+
+    api/getStatistics?researches=[comma separated value researches list]&mode=[day|week|month|all]
+
+Gets simple statistics for the researches (number of contents and number of users collected through the researches).
+The mode parameter indicates whether you want to receive the time series for the last day, week, month or the complete one.
+
+
+### <a name="getSentimentSeries"></a> getSentimentSeries
+
+Format:
+
+    api/getSentimentSeries?researches=[comma separated value researches list]&mode=[day|week|month|all]&sentiment=[positive|neutral|negative]
+
+Gets a time series for those contents which express a certain sentiment specified by the 'sentiment' parameter, with values 'positive', 'neutral' or 'negative'.
+The mode parameter indicates whether you want to receive the time series for the last day, week, month or the complete one.
+
+
+### <a name="getEmotionsSeries"></a> getEmotionsSeries
+
+Format:
+
+    api/getEmotionsSeries?researches=[comma separated value researches list]&mode=[day|week|month|all]&emotion=[one of the emotions defined in the Emotions database table]
+
+Gets a time series for those contents which express a certain emotion, which can be specified using one of the labels found in the Emotions table of the database.
+The mode parameter indicates whether you want to receive the time series for the last day, week, month or the complete one.
+
+
+### <a name="getActivity"></a> getActivity
+
+Format:
+
+    api/getActivity?researches=[comma separated value researches list]&mode=[day|week|month|all]
+
+Gets a distribution of the number of contents generated across the 24h of the day in the specified period. Helps to visualize when users are active on a certain topic.
+The mode parameter indicates whether you want to receive the distribution for the last day, week, month or the complete one.
+
+
+### <a name="getTopUsers"></a> getTopUsers
+
+Format:
+
+    api/getTopUsers?researches=[comma separated value researches list]&mode=[day|week|month|all]&language=[ISO code of language]
+
+Gets a list of the top users active in the specified time frame.
+The 'language' parameter is optional, and allows receiving only the users for which that language has been identified.
+The mode parameter indicates whether you want to receive the list for the last day, week, month or the complete one.
+
+
+### <a name="getKeywordSeries"></a> getKeywordSeries
+
+Format:
+
+    api/getKeywordSeries?researches=[comma separated value researches list]&mode=[day|week|month|all]&keyword=[one keyword]&language=[ISO code of language]
+
+Gets a time series for the recurrency of a certain keyword.
+The 'language' optional parameter allows to specify whether you want to receive the series only for a certain language.
+The mode parameter indicates whether you want to receive the time series for the last day, week, month or the complete one.
