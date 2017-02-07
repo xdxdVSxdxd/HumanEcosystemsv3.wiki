@@ -91,3 +91,20 @@ For example, if you're on Linux, do this:
 This would update your Human Ecosystems installation each 7 minutes. If you want a more frequent update, use a number other than 7 at the beginning of the line.
 
 For more info about how to use crontab [look here](https://en.wikipedia.org/wiki/Cron)
+
+
+## Using Harvesting from Facebook
+
+To use harvesting functionalities from Facebook you have to have Python installed on your machine, because we use Python software to connect to Facebook's Open Graph using FB's APIs.
+
+You can configure __FB Pages__ and __FB groups__ researches from the administration interface, by adding as a parameter a comma separated list of IDs for Facebook pages and groups, respectively. For Pages, the ID is on the URL when you open the page (it can be a page name with a string, or it is a number after the '-' if when you browse the page the URL shows a number after the page name). For Groups, to find the ID you have to view the source code of the web page for the group (use your browser to do so) and look for 'entity_id' in the webpage's source code: the number after te equal sign is the ID for the group.
+
+To harvest data from these pages and groups, you must use the command line (or configure a crontab which calls a command line).
+
+You must:
+
+- change directory to the main HEv3 directory (where the __webroot__ folder is)
+- execute 'bin/cake facebook pages' to harvest data from facebook pages (it will take one research at the time and process it, so execute it multiple times if you have multiple researches)
+- execute 'bin/cake facebook groups' to harvest data from facebook groups (it will take one research at the time and process it, so execute it multiple times if you have multiple researches)
+
+Remember: you must change to that directory, because the software needs correct relative paths to be in place, so if you create a shell script remember to have it change to that folder.
