@@ -106,9 +106,11 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 
 Format:
 
-    api/getRelations?researches=[comma separated value researches list]&limit=[number of relations]
+    api/getRelations?researches=[comma separated value researches list]&limit=[number of relations]&sensibility=[min weight]
 
 Get the relations defined among the subjects of the collected data. It's a nodes/links graph, provided in JSON format.
+
+The __sensibility__ parameter gets only the relations with the specified minimum weight, to limit the number of returned nodes (for example useful in visualizations).
 
 Each node has [id,nick,pu] elements, mapping respectively the subject id, the nickname and the profile url (__pu__, as in profile url).
 Each link has [id,source,target,weight] elements, mapping respectively the id of the relation, the source and target nicknames and the weight of the relation.
