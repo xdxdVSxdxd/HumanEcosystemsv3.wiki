@@ -100,6 +100,8 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 - [getActivity](#getActivity)
 - [getTopUsers](#getTopUsers)
 - [getKeywordSeries](#getKeywordSeries)
+- [getMessagesForTagAndDate](#getMessagesForTagAndDate)
+- [getTopicTimeSeries](#getTopicTimeSeries)
 
 
 ### <a name="getRelations"></a>getRelations
@@ -420,3 +422,30 @@ Format:
 Gets a time series for the recurrency of a certain keyword.
 The 'language' optional parameter allows to specify whether you want to receive the series only for a certain language.
 The mode parameter indicates whether you want to receive the time series for the last day, week, month or the complete one.
+
+
+### <a name="getMessagesForTagAndDate"></a> getMessagesForTagAndDate
+
+Format:
+
+    api/getMessagesForTagAndDate?researches=[comma separated value researches list]&day=[day]&month=[month]&year=[year]&entity=[hashtag]
+
+Gets the messages in a certain research or set of researches that contain the indicated hashtag and that were created on the specified date.
+
+Returns a JSON array of message objects, composed from the fields: link, content, comfort, energy
+
+
+
+### <a name="getTopicTimeSeries"></a> getTopicTimeSeries
+
+Format:
+
+    api/getTopicTimeSeries?researches=[comma separated value researches list]&gt=[number]&mode=[day|week|month|all]
+
+Gets a time series of the topics which were generated for a certain research. This would mean the list of topics and the quantities of messages for each day which were exchanged about them in the list of researches.
+
+The optional parameter __gt__ indicates a sensibility, through a __number__, meaning that a certain topic for a certain day would not be returned unless it had at least __number__ messages for it in that day. Useful for simplifying complex visualizations by only including the most popular topics.
+
+The optional parameter __mode__ acts as in the previous endpoints, focalizing on messages generated in the last day, week, month or from the beginning.
+
+The results come under the form of a JSON array of objects containing the topic (__entity__ field), the number of messages (__value__ field) and the date (the __date__ field).
