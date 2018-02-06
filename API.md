@@ -102,6 +102,9 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 - [getKeywordSeries](#getKeywordSeries)
 - [getMessagesForTagAndDate](#getMessagesForTagAndDate)
 - [getTopicTimeSeries](#getTopicTimeSeries)
+- [getPostsPerUserID](#getPostsPerUserID)
+- [getTopSubjects](#getTopSubjects)
+- [getMultipleSubjects](#getMultipleSubjects)
 
 
 ### <a name="getRelations"></a>getRelations
@@ -449,3 +452,83 @@ The optional parameter __gt__ indicates a sensibility, through a __number__, mea
 The optional parameter __mode__ acts as in the previous endpoints, focalizing on messages generated in the last day, week, month or from the beginning.
 
 The results come under the form of a JSON array of objects containing the topic (__entity__ field), the number of messages (__value__ field) and the date (the __date__ field).
+
+
+
+### <a name="getPostsPerUserID"></a> getPostsPerUserID
+
+Format:
+
+    api/getPostsPerUserID?researches=[comma separated value researches list]&subject_id=[number]&mode=[day|week|month|all]
+
+Gets the posts for a certain user ID (__subject_id__) in the selected research.
+
+The optional parameter __mode__ acts as in the previous endpoints, focalizing on messages generated in the last day, week, month or from the beginning.
+
+The results come under the form of a JSON array of objects containing the content of the message (__text__ field) and the date (the __created_at__ field).
+
+
+
+### <a name="getTopSubjects"></a> getTopSubjects
+
+Format:
+
+    api/getTopSubjects?researches=[comma separated value researches list]&mode=[day|week|month|all]
+
+Gets the top users for a certain research, ordered by their number of followers.
+
+The optional parameter __mode__ acts as in the previous endpoints, focalizing on messages generated in the last day, week, month or from the beginning.
+
+The results come under the form of a JSON array of objects containing the the __subject_id__, the __name__, the __nick__ name, the __followers__ count, the __friends__ count, the __purl__ profile url, the __imageurl__ for the profile image, the __nposts__ for the number of posts, the __favorites__ of the number of likes/favorites received, the __shares__ received.
+
+
+
+### <a name="getMultipleSubjects"></a> getMultipleSubjects
+
+Format:
+
+    api/getMultipleSubjects?researches=[comma separated value researches list]&search=[comma separated list of search terms]&mentions=[comma separated list of mentions]&groups=[JSON array]&mode=[day|week|month|all]
+
+Performs multiple searches and aggregations. This is meant to provide a single entrypoint to follow the social dynamics of different subjects (for example for brand comparison). The idea is to pass in Input to this API endpoint all that is required to create a clusterization of the research.
+
+The __search__ includes a comma separated value list of search terms to use as a filter for the output (include if content contains these terms).
+
+The __mentions__ include a comma separated value list of mentions (for example __@nickname__) to use as a filter for the output (include if content mentions).
+
+The __groups__ parameter is a JSON array which includes indications on how to do the clustering. It is a JSON array of JSON Objects composed of the fields:
+
+- __name__, indicating the name of the cluster
+- __slug__, indicating the slug of the cluster
+- __search__, indicating a comma separated list of searches that describe the cluster (if the content includes, it is in the cluster)
+
+the searches can include mentions (with the @), hashtags (with #), or wildcards (for example including % and ?, like in SQL).
+
+For example, if I was to create clusters for music genres I could have the following groups array:
+
+```php
+var groups = [
+                {
+                  name: "Rock",
+                  slug: "Rock",
+                  search: "%rock%",
+                  hue: 0.1
+                },
+                {
+                  name: "Blues",
+                  slug: "Blues",
+                  search: "%blues%",
+                  hue: 0.2
+                },
+....
+];
+```
+
+
+The optional parameter __mode__ acts as in the previous endpoints, focalizing on messages generated in the last day, week, month or from the beginning.
+
+The results come under the form of a JSON array. The array is associative and has the following keys:
+
+- emotions: including an array of {comfort, energy} objects, one for each content which passed the filter
+- groups: the resulting clusters, including the same input JSON array and an additional __n__ field of the number of posts
+- daysofweek: an array of days with keys "Mon" through "Sat" including the number of posts each day for the results of the filter
+- stats: including an object of statistics with the keys __comfort-avg__ with the average comfort of the posts, __energy-avg__ with an energy average of the posts, __mentions__ with the total number of mentions, and __engagements__ with the total number of engagements, as a result of favourites and shares.
