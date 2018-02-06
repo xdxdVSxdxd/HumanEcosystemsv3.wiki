@@ -110,6 +110,7 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 - [getStatisticsOnResearches](#getStatisticsOnResearches)
 - [getSingleHashtagStatistics](#getSingleHashtagStatistics)
 - [getSingleHashtagNetwork](#getSingleHashtagNetwork)
+- [getMessagesFromTimeAgo](#getMessagesFromTimeAgo)
 
 
 ### <a name="getRelations"></a>getRelations
@@ -635,3 +636,25 @@ The results come under the form of a JSON objects. The object contains the __nod
 
 - the __nodes__ array includes objects with fields __id__, __label__, __weight__
 - the __links__ array includes objects with fields __source__, __target__, __weight__ of the links
+
+
+
+
+### <a name="getMessagesFromTimeAgo"></a> getMessagesFromTimeAgo
+
+Format:
+
+    api/getMessagesFromTimeAgo?researches=[comma separated value researches list]&number=[number]&unit=[second|minute|hour|day|week|month|year]
+
+Get the contents for the list of researches, from earlier than __number__ __unit__ ago.
+
+The results come under the form of an array of JSON objects. The objects contain the following fields for each content:
+
+- __id__
+- __link__
+- __content__
+- __created_at__
+- __lat__
+- __lng__
+- __comfort__
+- __energy__
