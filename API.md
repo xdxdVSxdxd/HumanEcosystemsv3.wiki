@@ -105,6 +105,11 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 - [getPostsPerUserID](#getPostsPerUserID)
 - [getTopSubjects](#getTopSubjects)
 - [getMultipleSubjects](#getMultipleSubjects)
+- [getSubjectsForGroups](#getSubjectsForGroups)
+- [getMultipleKeywordStatistics](#getMultipleKeywordStatistics)
+- [getStatisticsOnResearches](#getStatisticsOnResearches)
+- [getSingleHashtagStatistics](#getSingleHashtagStatistics)
+- [getSingleHashtagNetwork](#getSingleHashtagNetwork)
 
 
 ### <a name="getRelations"></a>getRelations
@@ -532,3 +537,101 @@ The results come under the form of a JSON array. The array is associative and ha
 - groups: the resulting clusters, including the same input JSON array and an additional __n__ field of the number of posts
 - daysofweek: an array of days with keys "Mon" through "Sat" including the number of posts each day for the results of the filter
 - stats: including an object of statistics with the keys __comfort-avg__ with the average comfort of the posts, __energy-avg__ with an energy average of the posts, __mentions__ with the total number of mentions, and __engagements__ with the total number of engagements, as a result of favourites and shares.
+
+
+### <a name="getSubjectsForGroups"></a> getSubjectsForGroups
+
+Format:
+
+    api/getSubjectsForGroups?researches=[comma separated value researches list]&groups=[JSON array]&mode=[day|week|month|all]
+
+The idea is that this endpoint checks out which subjects in the research are simultaneously interested in something.
+
+The __groups__ parameter is a JSON array which includes indications on how to do the clustering. It is a JSON array of JSON Objects composed of the fields:
+
+- __name__, indicating the name of the cluster
+- __slug__, indicating the slug of the cluster
+- __search__, indicating a comma separated list of searches that describe the cluster (if the content includes, it is in the cluster)
+
+the searches can include mentions (with the @), hashtags (with #), or wildcards (for example including % and ?, like in SQL).
+
+
+The optional parameter __mode__ acts as in the previous endpoints, focalizing on messages generated in the last day, week, month or from the beginning.
+
+The results come under the form of a JSON array of objects. each object has the following keys
+
+- __s1id__ and __s2id__ the IDs of two users
+- then as many keys as there are __name__s in the groups array, one per __name__ indicating how many times the two subjects have related on each topic
+
+
+### <a name="getMultipleKeywordStatistics"></a> getMultipleKeywordStatistics
+
+Format:
+
+    api/getMultipleKeywordStatistics?researches=[comma separated value researches list]&keywords=[comma separated list of keywords]
+
+Get statistics on multiple keywords at the same time, indicated in the __keywords__ parameter
+
+The results come under the form of a JSON array of objects. each object has the following keys
+
+- __c__ is the count for each keyword
+- __comfort__ is the average comfort
+- __energy__ is the average energy
+
+
+### <a name="getStatisticsOnResearches"></a> getStatisticsOnResearches
+
+Format:
+
+    api/getMultipleKeywordStatistics?researches=[comma separated value researches list]
+
+Get statistics on multiple researches at the same time
+
+The results come under the form of a JSON array of objects. each object has the following keys
+
+- __research_element_id__ is the id of the research element 
+- __research_id__ is the id of the research 
+- __research_name__ is the name of the research 
+- __research_element__  is the content of the research element
+- __research_element_type__ is the type of research
+- __number__ is the number of contents 
+- __num_subjects__  is the number of subjects
+- __from_date__  is the minimum date
+- __to_date__ is the maximum date
+- __comfort__ is the average comfort
+- __energy__ is the average energy
+
+
+### <a name="getSingleHashtagStatistics"></a> getSingleHashtagStatistics
+
+Format:
+
+    api/getSingleHashtagStatistics?researches=[comma separated value researches list]&topic=[hashtag]&mode=[day|week|month|all]
+
+Get statistics on a single hashtag, indicated in __topic__.
+
+The optional parameter __mode__ acts as in the previous endpoints, focalizing on messages generated in the last day, week, month or from the beginning.
+
+The results come under the form of a JSON array of objects. each object has the following keys
+
+- __Number__ is the number of contents 
+- __Comfort__ is the average comfort 
+- __Energy__ is the average energy 
+- __Language__  is the language (there may be multiple entries, each on a different language)
+
+
+
+### <a name="getSingleHashtagNetwork"></a> getSingleHashtagNetwork
+
+Format:
+
+    api/getSingleHashtagNetwork?researches=[comma separated value researches list]&topic=[hashtag]&mode=[day|week|month|all]
+
+Get the network (with other hashtags) on a single hashtag, indicated in __topic__.
+
+The optional parameter __mode__ acts as in the previous endpoints, focalizing on messages generated in the last day, week, month or from the beginning.
+
+The results come under the form of a JSON objects. The object contains the __nodes__ and __links__ JSON Arrays.
+
+- the __nodes__ array includes objects with fields __id__, __label__, __weight__
+- the __links__ array includes objects with fields __source__, __target__, __weight__ of the links
