@@ -111,6 +111,7 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 - [getSingleHashtagStatistics](#getSingleHashtagStatistics)
 - [getSingleHashtagNetwork](#getSingleHashtagNetwork)
 - [getMessagesFromTimeAgo](#getMessagesFromTimeAgo)
+- [getLanguageStatistics](#getLanguageStatistics)
 
 
 ### <a name="getRelations"></a>getRelations
@@ -658,3 +659,17 @@ The results come under the form of an array of JSON objects. The objects contain
 - __lng__
 - __comfort__
 - __energy__
+
+
+### <a name="getLanguageStatistics"></a> getLanguageStatistics
+
+Format:
+
+    api/getLanguageStatistics?researches=[comma separated value researches list]&unit=[second|minute|hour|day|week|month|year]
+
+Get statistics of how languages are used in the selected researches, from earlier than 1 __unit__ ago.
+
+The results come under the form of an array of JSON objects. The objects contain the following fields for each content:
+
+- __language__ (2 letter ISO code)
+- __n__
