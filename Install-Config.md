@@ -30,6 +30,15 @@ You may encounter some problems during the installation. These are usually due t
 
 These tricks should solve most of your problems in installing Human Ecosystems.
 
+To set your file and folder permissions, change the current folder to the HEv3 folder and then execute the following commands:
+
+`HTTPDUSER=`ps aux | grep -E '[a]pache|[h]ttpd|[_]www|[w]ww-data|[n]ginx' | grep -v root | head -1 | cut -d\  -f1`  
+setfacl -R -m u:${HTTPDUSER}:rwx tmp    
+setfacl -R -d -m u:${HTTPDUSER}:rwx tmp    
+setfacl -R -m u:${HTTPDUSER}:rwx logs
+setfacl -R -d -m u:${HTTPDUSER}:rwx logs`
+
+(You may have to install the _acl_ package with an apt-get install acl)
 
 ## .htaccess files
 
