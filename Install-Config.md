@@ -26,6 +26,7 @@ You may encounter some problems during the installation. These are usually due t
     - ensure that mod_rewrite is enabled on apache; on Debian, for example, this can be done via root with the "a2enmod rewrite" command
     - install Composer, the PHP dependency manager; on Debian you can do it by issuing the following command via the root user: "curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer"
     - make sure that the Codebird library (for Twitter) and the Rayim library (for Instagram) are installed, by moving to your "HEv3" folder using your system user (not root) and issuing the commands "composer require jublonet/codebird-php" and "composer require raiym/instagram-php-scraper"
+    - install the intl library for php (apt-get install php5-intl)
 
 These tricks should solve most of your problems in installing Human Ecosystems.
 
