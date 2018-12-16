@@ -269,9 +269,11 @@ The returned JSON format is as follows:
 
 Format:
 
-    api/getHashtagCloud?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO Code of language]
+    api/getHashtagCloud?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO Code of language]&minComfort=[number]&maxComfort=[number]&minEnergy=[number]&maxEnergy=[number]
 
 As per __getWordCloud__, but for hashtags. Returns the recurrencies of hashtags in the selected researches.
+
+The {minComfort, maxComfort, minEnergy, maxEnergy} parameters are optional, but if they are present all of them must be specified: they help to establish the emotional boundaries for the hashtags that we want to extract.
 
 Returns a JSON array of [name,value], in which __name__ is the hashtag and __value__ is the number of times it appears in the research.
 
@@ -283,6 +285,7 @@ Format:
     api/getSentiment?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO Code of language]
 
 The different emotional expressions can be classified and aggregated in order to describe the __[Sentiment](https://en.wikipedia.org/wiki/Sentiment_analysis)__ of a certain message. Roughly, we can collect the more positive emotional expressions, the more negative ones, and those which are tendentially neutral, count them, and have a measure of how positive/negative/neutral the expressed mood is for a certain research.
+
 
 This endpoint returns a single JSON object with [positive,negative,neutral] properties, each containing how many messages of that type appear in the selected researches.
 
