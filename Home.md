@@ -6,4 +6,6 @@ The wiki covers these topics:
 
 [API](api)
 
+[Anonymization](anonymization)
+
 [How do you create a visualisation?](How-do-you-create-a-Visualisation-for-Human-Ecosystems%3F)
