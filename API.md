@@ -112,6 +112,7 @@ Areas in the Comfort/Energy plane can be associated to different emotions such a
 - [getSingleHashtagNetwork](#getSingleHashtagNetwork)
 - [getMessagesFromTimeAgo](#getMessagesFromTimeAgo)
 - [getLanguageStatistics](#getLanguageStatistics)
+- [getTagsFromToDate](#getTagsFromToDate)
 
 
 ### <a name="getRelations"></a>getRelations
@@ -676,3 +677,19 @@ The results come under the form of an array of JSON objects. The objects contain
 
 - __language__ (2 letter ISO code)
 - __n__
+
+
+### <a name="getTagsFromToDate"></a> getTagsFromToDate
+
+Format:
+
+    api/getTagsFromToDate?researches=[comma separated value researches list]&fromdate=[date and time in PHP format Y-m-d H:i:s]&todate=[date and time in PHP format Y-m-d H:i:s]
+
+Get the hashtags from the specified timeframe (>=fromdate , <todate)
+
+The results come under the form of a JSON object with a 'children' attribute containing an array of JSON objects. The objects contain the following fields for each content:
+
+- __label__ the hashtag
+- __c__ how many times it appears
+- __energy__ average energy
+- __comfort__ average comfort
