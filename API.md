@@ -210,7 +210,7 @@ For example you may use these values to create a [scatterplot](https://en.wikipe
 
 Format:
 
-    api/getGeoPoints?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO code of language]
+    api/getGeoPoints?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO code of language]&search=[filter by LIKE string, without wildcards, a %STRING% wild is added]
 
 Get the geographical distribution of the content in the researches for which it has been possible to obtain the geographical context, under the form of weighted coordinate points.
 
@@ -222,7 +222,7 @@ Returns an array of JSON objects of the form [lat,lng,c] where __(lat,lng)__ are
 
 Format:
 
-    api/getGeoEmotionPoints?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO code of language]
+    api/getGeoEmotionPoints?researches=[comma separated value researches list]&limit=[number of messages]&language=[ISO code of language]&search=[filter by LIKE string, without wildcards, a %STRING% wild is added]
 
 The same as in __getGeoPoints__, but for emotions. Returns the geographic distribution of the researches, classified per emotion.
 
